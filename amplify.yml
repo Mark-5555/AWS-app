@@ -1,0 +1,36 @@
+version: 1
+applications:
+  # ── Frontend (React) ────────────────────────────────────────────────────────
+  - appRoot: frontend
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - npm ci
+        build:
+          commands:
+            - npm run build
+        test:
+          commands:
+            - npm test -- --watchAll=false --passWithNoTests
+      artifacts:
+        baseDirectory: build
+        files:
+          - "**/*"
+      cache:
+        paths:
+          - node_modules/**/*
+
+  # ── Backend (Node/Express) ──────────────────────────────────────────────────
+  - appRoot: backend
+    backend:
+      phases:
+        preBuild:
+          commands:
+            - npm ci
+        build:
+          commands:
+            - npm test
+        postBuild:
+          commands:
+            - echo "Backend tests passed"
